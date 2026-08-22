@@ -51,15 +51,22 @@ export default function Contact() {
 
     setIsSubmitting(true);
     
-    // Simulate API call/email send
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setFormData({ name: '', email: '', message: '' });
-      
-      // Auto-hide success message after 5 seconds
-      setTimeout(() => setSubmitSuccess(false), 5000);
-    }, 1500);
+    const subject = encodeURIComponent(`Portfolio Message from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n\n` +
+      `Message:\n${formData.message}`
+    );
+    
+    // Open default mail client with pre-filled details
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    
+    setIsSubmitting(false);
+    setSubmitSuccess(true);
+    setFormData({ name: '', email: '', message: '' });
+    
+    // Auto-hide success message after 5 seconds
+    setTimeout(() => setSubmitSuccess(false), 5000);
   };
 
   return (
@@ -87,7 +94,7 @@ export default function Contact() {
               </div>
               <div className="contact-item-info">
                 <h4>LinkedIn</h4>
-                <p style={{ color: 'var(--accent)' }}>View Profile</p>
+                <p style={{ color: 'var(--accent)' }}>Connect with me</p>
               </div>
             </a>
 
@@ -97,7 +104,7 @@ export default function Contact() {
               </div>
               <div className="contact-item-info">
                 <h4>GitHub</h4>
-                <p style={{ color: 'var(--accent)' }}>View Repositories</p>
+                <p style={{ color: 'var(--accent)' }}>view my projects</p>
               </div>
             </a>
           </div>
